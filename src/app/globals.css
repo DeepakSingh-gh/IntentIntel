@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0a0706;
+  --color-surface: #141110;
+  --color-surface-2: #1b1614;
+  --color-ink: #f6f3f1;
+  --color-muted: #9a918c;
+  --color-line: #2a2320;
+  --color-brand: #f97316;
+  --color-brand-ink: #fb8a3c;
+  --color-brand-deep: #ea580c;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+/* Signature warm glow radiating from the top, like the reference theme. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 520px;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(60% 80% at 50% -8%, rgba(249, 115, 22, 0.32), rgba(249, 115, 22, 0) 60%),
+    radial-gradient(40% 60% at 50% -2%, rgba(255, 170, 90, 0.22), rgba(255, 170, 90, 0) 55%);
+}
+
+/* Keep app content above the glow layer. */
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Rendered Markdown dossier (dark theme) */
+.md {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #d8d2ce;
+}
+.md > :first-child {
+  margin-top: 0;
+}
+.md h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  margin: 1.8rem 0 0.75rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--color-line);
+}
+.md h2:first-of-type {
+  border-top: none;
+  padding-top: 0;
+  margin-top: 0;
+}
+.md h3 {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--color-brand-ink);
+  margin: 1.2rem 0 0.5rem;
+}
+.md h4 {
+  font-weight: 600;
+  color: var(--color-ink);
+  margin: 1rem 0 0.4rem;
+}
+.md p {
+  margin: 0.5rem 0;
+}
+.md ul,
+.md ol {
+  margin: 0.5rem 0 0.5rem 1.25rem;
+}
+.md ul {
+  list-style: disc;
+}
+.md ol {
+  list-style: decimal;
+}
+.md li {
+  margin: 0.25rem 0;
+}
+.md a {
+  color: var(--color-brand-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  word-break: break-word;
+}
+.md strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.md em {
+  color: var(--color-muted);
+}
+.md code {
+  background: rgba(255, 255, 255, 0.07);
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.3rem;
+  font-size: 0.82em;
+}
+.md blockquote {
+  border-left: 3px solid var(--color-brand);
+  padding-left: 0.85rem;
+  margin: 0.75rem 0;
+  color: var(--color-muted);
+}
+.md table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.82rem;
+  display: block;
+  overflow-x: auto;
+}
+.md th,
+.md td {
+  border: 1px solid var(--color-line);
+  padding: 0.5rem 0.65rem;
+  text-align: left;
+  vertical-align: top;
+}
+.md th {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.md hr {
+  border: none;
+  border-top: 1px solid var(--color-line);
+  margin: 1.2rem 0;
+}
+
+/* Thin scrollbar for evidence panels */
+.scroll-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: #3a322e;
+  border-radius: 8px;
+}
+
+/* Reusable surface + control classes for the dark theme. */
+@layer components {
+  .card {
+    background: color-mix(in oklab, var(--color-surface) 92%, transparent);
+    border: 1px solid var(--color-line);
+    border-radius: 0.85rem;
+    backdrop-filter: blur(4px);
+  }
+  .field {
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-line);
+    border-radius: 0.55rem;
+    color: var(--color-ink);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    width: 100%;
+  }
+  .field::placeholder {
+    color: #6c635e;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-brand);
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.18);
+  }
+  .btn-primary {
+    background: var(--color-brand);
+    color: #1a0f06;
+    font-weight: 600;
+    border-radius: 9999px;
+    transition: background 0.15s ease;
+  }
+  .btn-primary:hover {
+    background: var(--color-brand-ink);
+  }
+  .btn-primary:disabled {
+    opacity: 0.55;
+  }
+  .btn-ghost {
+    border: 1px solid var(--color-line);
+    border-radius: 9999px;
+    color: var(--color-ink);
+    transition: background 0.15s ease;
+  }
+  .btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.05);
+  }
+}
